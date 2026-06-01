@@ -1,0 +1,318 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  .cert-wrap {
+    font-family: 'DM Sans', sans-serif;
+    padding: 2rem 1.5rem;
+    background: var(--color-background-secondary);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .cert-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    max-width: 720px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cert-top-bar {
+    height: 6px;
+    background: linear-gradient(90deg, #E53935 0%, #8E24AA 20%, #FF8F00 40%, #43A047 60%, #1E88E5 80%, #E53935 100%);
+  }
+
+  .cert-header {
+    padding: 2.5rem 2.5rem 1.5rem;
+    text-align: center;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .ilga-logo-svg {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 1rem;
+    display: block;
+  }
+
+  .org-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.25rem;
+  }
+
+  .cert-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0.5rem 0 0;
+    line-height: 1.2;
+  }
+
+  .cert-body {
+    padding: 2.5rem;
+  }
+
+  .cert-intro {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .member-block {
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .member-photo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid var(--color-border-secondary);
+  }
+
+  .member-info { flex: 1; }
+
+  .member-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .member-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+
+  .member-tier {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFF8E1;
+    color: #6D4C00;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 0.5px solid #F9A825;
+  }
+
+  .cert-since {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-top: 6px;
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .detail-card {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 1rem 1.25rem;
+  }
+
+  .detail-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .about-block {
+    border-top: 0.5px solid var(--color-border-tertiary);
+    padding-top: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .about-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .about-text {
+    font-family: 'Crimson Text', serif;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  .rainbow-divider {
+    height: 2px;
+    background: linear-gradient(90deg, #E53935 0%, #8E24AA 20%, #FF8F00 40%, #43A047 60%, #1E88E5 80%, #E53935 100%);
+    border-radius: 1px;
+    margin: 1.5rem 0;
+    opacity: 0.6;
+  }
+
+  .cert-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 1rem;
+  }
+
+  .sig-block { text-align: center; }
+
+  .sig-line {
+    width: 130px;
+    height: 0.5px;
+    background: var(--color-border-primary);
+    margin-bottom: 6px;
+  }
+
+  .sig-label {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.06em;
+  }
+
+  .cert-id {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    font-family: monospace;
+    text-align: right;
+  }
+
+  .cert-id span { display: block; margin-top: 2px; }
+
+  .rainbow-dots { display: flex; gap: 4px; margin-bottom: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  @media (max-width: 500px) {
+    .cert-body { padding: 1.25rem; }
+    .cert-header { padding: 1.5rem 1.25rem 1rem; }
+    .details-grid { grid-template-columns: 1fr; }
+    .member-block { flex-direction: column; text-align: center; }
+  }
+</style>
+
+<div class="cert-wrap">
+  <div class="cert-card">
+    <div class="cert-top-bar"></div>
+
+    <div class="cert-header">
+      <svg class="ilga-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="85" cy="65" rx="42" ry="56" fill="#E53935" transform="rotate(-20 85 65)"/>
+        <ellipse cx="115" cy="58" rx="42" ry="52" fill="#8E24AA" transform="rotate(15 115 58)"/>
+        <ellipse cx="140" cy="90" rx="42" ry="52" fill="#FF8F00" transform="rotate(45 140 90)"/>
+        <ellipse cx="115" cy="128" rx="40" ry="50" fill="#43A047" transform="rotate(-15 115 128)"/>
+        <ellipse cx="75" cy="130" rx="38" ry="40" fill="#1E88E5" transform="rotate(20 75 130)"/>
+        <ellipse cx="60" cy="95" rx="38" ry="50" fill="#FFD600" transform="rotate(-10 60 95)"/>
+        <text x="100" y="172" text-anchor="middle" font-family="'DM Sans', sans-serif" font-weight="700" font-size="38" fill="#111">ilga</text>
+        <text x="100" y="192" text-anchor="middle" font-family="'DM Sans', sans-serif" font-weight="400" font-size="18" fill="#333">world</text>
+      </svg>
+      <div class="org-name">International Lesbian, Gay, Bisexual, Trans and Intersex Association</div>
+      <div class="cert-title">Certificate of Premium Membership</div>
+    </div>
+
+    <div class="cert-body">
+      <p class="cert-intro">This is to certify that the following individual is a recognized Premium Member of ILGA World</p>
+
+      <div class="member-block">
+        <img class="member-photo" src="/mnt/user-data/uploads/ШЕНГЕН_2.JPG" alt="Ozod Shokirov" onerror="this.style.display='none'"/>
+        <div class="member-info">
+          <div class="member-label">Member Name</div>
+          <div class="member-name">Ozod Shokirov</div>
+          <div class="member-tier">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#6D4C00"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Premium Member
+          </div>
+          <div class="cert-since">Member since 2024</div>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-card">
+          <div class="detail-label">Membership Type</div>
+          <div class="detail-value">Premium Individual</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Member Since</div>
+          <div class="detail-value">January 2024</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Issued By</div>
+          <div class="detail-value">ILGA World Secretariat</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Status</div>
+          <div class="detail-value" style="color: #2E7D32;">✓ Active &amp; Verified</div>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <div class="about-title">About ILGA World</div>
+        <div class="about-text">
+          ILGA World — the International Lesbian, Gay, Bisexual, Trans and Intersex Association — is a worldwide federation of organizations that advocate for the rights of LGBTI people. Founded in 1978, ILGA World currently unites more than 1,700 member organizations across six world regions. It holds consultative status with the United Nations Economic and Social Council (ECOSOC) and actively advocates for the decriminalization of same-sex relationships and the full equality of LGBTI persons in all areas of life. Premium Members of ILGA World play a direct role in supporting this global mission through sustained engagement and contribution.
+        </div>
+      </div>
+
+      <div class="rainbow-divider"></div>
+
+      <div class="cert-footer">
+        <div class="sig-block">
+          <div class="rainbow-dots">
+            <div class="dot" style="background:#E53935"></div>
+            <div class="dot" style="background:#FF8F00"></div>
+            <div class="dot" style="background:#FFD600"></div>
+            <div class="dot" style="background:#43A047"></div>
+            <div class="dot" style="background:#1E88E5"></div>
+            <div class="dot" style="background:#8E24AA"></div>
+          </div>
+          <div class="sig-line"></div>
+          <div class="sig-label">Secretary General, ILGA World</div>
+        </div>
+
+        <div class="cert-id">
+          <div style="font-size: 12px; color: var(--color-text-secondary); font-family: 'DM Sans', sans-serif; text-align: right; margin-bottom: 4px;">Certificate No.</div>
+          <span>ILGA-PM-2024-OS-0847</span>
+          <span style="margin-top: 4px; color: var(--color-text-tertiary);">Issued: May 2026</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
